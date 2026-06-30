@@ -4,13 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Workspace Layout
 
-This working directory is **not** a single git repo. It holds three independent trees:
+This is the **`paperclip-development-stack`** superproject — a git repo whose subdirectories are **git submodules** (run `git submodule update --init` after cloning). Each submodule has its own remote and history; commit inside a submodule first, then commit the updated pointer in this parent.
 
-- **`paperclip/`** — the main application (its own git repo). A pnpm + TypeScript monorepo: the Paperclip control plane. **Nearly all code work happens here.** It has its own detailed `AGENTS.md` and `doc/` — read those for anything non-trivial.
-- **`companies/`** — separate git repo. A catalog of importable agent "companies" (org charts + agents + skills, e.g. `trail-of-bits-security/`, `gstack/`). Data/config, not application code. Imported into a running Paperclip via `npx paperclipai company import --from ./<dir>`.
-- **`paperclip-mcp/`** — currently empty.
+- **`paperclip/`** — submodule → `paperclipai/paperclip` @ `master`. The main application: a pnpm + TypeScript monorepo (the Paperclip control plane). **Nearly all code work happens here.** It has its own detailed `AGENTS.md` and `doc/` — read those for anything non-trivial.
+- **`companies/`** — submodule → `paperclipai/companies` @ `main`. A catalog of importable agent "companies" (org charts + agents + skills, e.g. `trail-of-bits-security/`, `gstack/`). Data/config, not application code. Imported into a running Paperclip via `npx paperclipai company import --from ./<dir>`.
+- **`paperclip-docs/`** — submodule → `paperclipai/paperclip-docs` @ `main`. The Paperclip docs/API reference site. Source for the REST API surface (see https://docs.paperclip.ing/reference/api/overview).
+- **`paperclip-mcp/`** — submodule → `git-clone-abhinav/paperclip-mcp` @ `main`. New repo: an MCP server exposing the Paperclip API as MCP tools. Currently scaffolding only.
 
-**All commands below run from inside `paperclip/`**, not this working-directory root. `cd paperclip` first.
+Parent remote: `git-clone-abhinav/paperclip-development-stack`. Submodule pointers move only when you commit them here.
+
+**Most commands below run from inside `paperclip/`**, not this superproject root. `cd paperclip` first.
 
 ## What Paperclip Is
 
