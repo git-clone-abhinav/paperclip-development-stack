@@ -1,0 +1,12 @@
+[submodule "paperclip"]
+	path = paperclip
+	url = https://github.com/paperclipai/paperclip
+[submodule "companies"]
+	path = companies
+	url = https://github.com/paperclipai/companies
+[submodule "paperclip-mcp"]
+	path = paperclip-mcp
+	url = https://github.com/git-clone-abhinav/paperclip-mcp
+[submodule "paperclip-docs"]
+	path = paperclip-docs
+	url = https://github.com/paperclipai/paperclip-docs
