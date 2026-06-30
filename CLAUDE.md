@@ -9,7 +9,7 @@ This is the **`paperclip-development-stack`** superproject — a git repo whose 
 - **`paperclip/`** — submodule → `paperclipai/paperclip` @ `master`. The main application: a pnpm + TypeScript monorepo (the Paperclip control plane). **Nearly all code work happens here.** It has its own detailed `AGENTS.md` and `doc/` — read those for anything non-trivial.
 - **`companies/`** — submodule → `paperclipai/companies` @ `main`. A catalog of importable agent "companies" (org charts + agents + skills, e.g. `trail-of-bits-security/`, `gstack/`). Data/config, not application code. Imported into a running Paperclip via `npx paperclipai company import --from ./<dir>`.
 - **`paperclip-docs/`** — submodule → `paperclipai/paperclip-docs` @ `main`. The Paperclip docs/API reference site. Source for the REST API surface (see https://docs.paperclip.ing/reference/api/overview).
-- **`paperclip-mcp/`** — submodule → `git-clone-abhinav/paperclip-mcp` @ `main`. New repo: an MCP server exposing the Paperclip API as MCP tools. Currently scaffolding only.
+- **`paperclip-mcp/`** — submodule → `git-clone-abhinav/paperclip-mcp` @ `main`. A spec-driven MCP server exposing the whole Paperclip REST API as MCP tools (gateway mode by default). **Has its own `CLAUDE.md`** — read it before working there. **Open source: never introduce absolute paths, usernames, or secrets in that tree.**
 
 Parent remote: `git-clone-abhinav/paperclip-development-stack`. Submodule pointers move only when you commit them here.
 
@@ -62,6 +62,7 @@ Prefer the narrowest relevant check. Run the full gate `pnpm -r typecheck && pnp
 - **Preserve control-plane invariants** — single-assignee tasks, atomic issue checkout/execution locks, approval gates, budget hard-stop auto-pause, activity-log entries for every mutation.
 - **Do not commit `pnpm-lock.yaml` in PRs** — GitHub Actions owns it.
 - **PRs must follow `.github/PULL_REQUEST_TEMPLATE.md`** — all sections, including **Model Used** (provider + exact model ID).
+- **Maintain changelogs from git commits.** This superproject has a root `CHANGELOG.md` (records submodule pointer bumps + workspace changes); each submodule keeps its own (e.g. `paperclip-mcp/CHANGELOG.md`). Add entries under `[Unreleased]` derived from `git log --oneline`.
 
 ## Authoritative Docs
 
